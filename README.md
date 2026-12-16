@@ -20,10 +20,34 @@ tiling, dock, atajos y un asistente de primer arranque. **Instalar es un comando
   actualiza todo lo demás. Con Btrfs y Snapper (como los deja el instalador de chemarchy), cada cambio de paquetes
   toma un snapshot antes y puedes volver a él desde el menú de arranque de Limine.
 - **`chemarchy fleet`:** el estado de todas tus máquinas (kernel, reinicio pendiente, respaldos) en una tabla.
+- **Instalador en español de México** (versión «Diamante»): teclado latinoamericano bien puesto desde el primer
+  arranque, y cada ISO se instala sola en una máquina virtual de prueba antes de publicarse.
 
 <p align="center">
   <img src="https://github.com/chemaw8/chemarchy-repo/raw/main/assets/chemarchy-fondos.jpg" width="900" alt="Los siete fondos de chemarchy: Kuro y el eclipse en eclipse, ronin, noir, gotham, oxocarbon, neon-lofi y flexoki">
 </p>
+
+## En desarrollo: Orbita, el compositor propio
+
+chemarchy está construyendo **su propio compositor Wayland**, Orbita, escrito desde cero en Rust. Será una sesión
+que eliges en el login, junto a KDE Plasma, con el mismo shell, los mismos temas y a Kuro. **Todavía no viene en los
+paquetes ni en la ISO:** está en uso diario en la máquina de desarrollo y llegará primero como opción en el canal
+`edge`. Lo que ya hace:
+
+- **Ventanas como tú trabajes:** mosaico, flotante y carrusel (una tira de columnas que se desplaza); grupos con
+  pestañas; «libretas» de ventanas que aparecen encima de cualquier escritorio; imagen en imagen para cualquier
+  ventana; deshacer el acomodo con `Meta+Z`.
+- **Para concentrarse:** modo foco, modo presentación, sesiones de trabajo que guardan y restauran qué tenías
+  abierto, y una paleta de comandos que busca y ejecuta cualquier acción.
+- **Identidad:** pantalla de bloqueo «eclipse» pintada por el propio compositor, efectos visuales con un interruptor
+  de tres niveles y preajustes de apariencia que cambian huecos, bordes y translucidez de un golpe.
+- **Ayuda dentro del sistema:** el Puesto, con un recorrido guiado, guías ilustradas y los atajos reales de tu sesión.
+- **Ligero:** en reposo no dibuja ni sondea nada. En pruebas de laboratorio contra Plasma usó 42 % menos memoria;
+  falta repetir la medición en hardware real.
+
+Después de Orbita vienen un instalador propio y el arranque verificado (Secure Boot y TPM2). También se explora
+integrar a chemarchy el entorno de trabajo con agentes de IA con el que se desarrolla; hoy es un proyecto aparte y
+no tiene fecha.
 
 ## Instalar — ya tienes CachyOS/Arch + KDE Plasma (1 comando)
 

@@ -20,10 +20,33 @@ crimson corona), tiling, a dock, keyboard shortcuts and a first-boot assistant. 
   the kernel back and updates everything else. With Btrfs and Snapper (the way chemarchy's installer sets things up),
   every package change takes a snapshot first, and you can boot back into it from the Limine boot menu.
 - **`chemarchy fleet`:** the status of all your machines (kernel, pending reboot, backups) in a single table.
+- **Installer in Mexican Spanish** (the "Diamante" release): the Latin American keyboard layout is right from the
+  first boot, and every ISO installs itself in a test virtual machine before it is published.
 
 <p align="center">
   <img src="https://github.com/chemaw8/chemarchy-repo/raw/main/assets/chemarchy-fondos.jpg" width="900" alt="chemarchy's seven wallpapers: Kuro and the eclipse in eclipse, ronin, noir, gotham, oxocarbon, neon-lofi and flexoki">
 </p>
+
+## In development: Orbita, chemarchy's own compositor
+
+chemarchy is building **its own Wayland compositor**, Orbita, written from scratch in Rust. It will be a session you
+pick at login, next to KDE Plasma, with the same shell, the same themes and Kuro. **It is not in the packages or the
+ISO yet:** it is in daily use on the development machine and will arrive first as an option on the `edge` channel.
+What it already does:
+
+- **Windows the way you work:** tiling, floating and a carousel (a scrolling strip of columns); tabbed groups;
+  "notebooks" of windows that show up on top of any desktop; picture-in-picture for any window; undo for window
+  arrangement with `Meta+Z`.
+- **For focus:** focus mode, presentation mode, work sessions that save and restore what you had open, and a command
+  palette that finds and runs any action.
+- **Identity:** an "eclipse" lock screen drawn by the compositor itself, visual effects with a three-level switch, and
+  appearance presets that change gaps, borders and translucency in one go.
+- **Help inside the system:** the Puesto, with a guided tour, illustrated guides and your session's real shortcuts.
+- **Light:** when idle it draws and polls nothing. In lab tests against Plasma it used 42% less memory; the
+  measurement still has to be repeated on real hardware.
+
+After Orbita come chemarchy's own installer and verified boot (Secure Boot and TPM2). Bringing in the AI-agent
+working environment chemarchy is developed with is also being explored; today it is a separate project with no date.
 
 ## Install — you already have CachyOS/Arch + KDE Plasma (1 command)
 
