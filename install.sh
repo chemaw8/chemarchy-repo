@@ -229,22 +229,14 @@ run_calamares() {
 # La apariencia va DESPUÉS de calamares_marca_arranque: este puede regenerar Limine y borraría el bloque aplicado antes.
 # Es una instalación nueva, así que la clave nace en eclipse; nunca corre desde chemarchy update en máquinas existentes.
 calamares_limine_apariencia() {
-  # R se asigna ANTES que uc: en un solo `local` las expansiones ocurren antes de asignar y, con set -u,
-  # "$R" aún no existe («R: unbound variable» en --from-calamares).
-  local R="${CHEMARCHY_INSTALL_ROOT:-}"
-  local uc="$R/etc/chemarchy/user.conf" interfaz
+  local R="${CHEMARCHY_INSTALL_ROOT:-}" interfaz
   [ -f "$R/boot/limine.conf" ] || { info "Limine: sin limine.conf; no se configura su apariencia"; return 0; }
-  mkdir -p "$R/etc/chemarchy" && {
-    if [ -f "$uc" ] && grep -qE '^[[:space:]]*CHEMARCHY_LIMINE_APARIENCIA[[:space:]]*=' "$uc"; then
-      sed -i -E 's/^[[:space:]]*CHEMARCHY_LIMINE_APARIENCIA[[:space:]]*=.*/CHEMARCHY_LIMINE_APARIENCIA=eclipse/' "$uc"
-    else printf '\nCHEMARCHY_LIMINE_APARIENCIA=eclipse\n' >> "$uc"; fi
-  } && ok "Limine: apariencia Eclipse configurada" || { info "Limine: no pude escribir la apariencia (cosmético)"; return 0; }
   interfaz="${CHEMARCHY_LIMINE_INTERFAZ:-chemarchy-limine-interfaz}"
   if command -v "$interfaz" >/dev/null 2>&1; then
     CHEMARCHY_LIMINE_CONF="$R/boot/limine.conf" CHEMARCHY_ETC="$R/etc/chemarchy" \
-      CHEMARCHY_SHARE="$R/usr/share/chemarchy" "$interfaz" --apply >/dev/null 2>&1 \
-      && ok "Limine: apariencia Eclipse aplicada" || info "Limine: --apply falló; reintenta chemarchy-limine-interfaz --apply"
-  else info "Limine: falta chemarchy-limine-interfaz; la clave quedó lista para el primer update"; fi
+      CHEMARCHY_SHARE="$R/usr/share/chemarchy" "$interfaz" --apply \
+      && ok "Limine: apariencia según política" || info "Limine: --apply falló; reintenta chemarchy-limine-interfaz --apply"
+  else info "Limine: falta chemarchy-limine-interfaz; se reintentará al actualizar"; fi
 }
 # 4) Canal de actualización horneado en el ISO (iso/build.sh → /usr/share/chemarchy/iso-channel). Sin esto el
 #    target no tiene [chemarchy] en pacman.conf y jamás recibe updates (hierro nuevo, 2026-10-27). Offline: el
